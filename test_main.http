@@ -12,13 +12,41 @@ Accept: application/json
 GET http://127.0.0.1:8000/create_address/TestPuppy
 Accept: application/json
 
-
 ###
 GET http://127.0.0.1:8000/accounts/
 Accept: application/json
 
 ###
+# Synchronous transfer (may block wallet for 10-20 minutes)
 POST http://127.0.0.1:8000/transfer/ HTTP/1.1
+Content-Type: application/json
+
+{
+  "subaddr_index": 0,
+  "dest_address": "BcxGEgVzNFvVmX6LJyXDYG5cgRqTS4eKeKi1wPGyGkmB8gZTSwtdvDJDAY4ViwRHYUSi3usjr1oqgA5Bx7V94Vy2LJ5kCdZ",
+  "amount": 1,
+  "priority": 3
+}
+
+###
+# Asynchronous transfer (returns immediately, processes in background)
+POST http://127.0.0.1:8000/transfer/async HTTP/1.1
+Content-Type: application/json
+
+{
+  "subaddr_index": 0,
+  "dest_address": "BcxGEgVzNFvVmX6LJyXDYG5cgRqTS4eKeKi1wPGyGkmB8gZTSwtdvDJDAY4ViwRHYUSi3usjr1oqgA5Bx7V94Vy2LJ5kCdZ",
+  "amount": 1,
+  "priority": 3
+}
+
+###
+# Check transaction status (replace {transaction_id} with actual ID from async transfer)
+GET http://127.0.0.1:8000/transaction/status/{transaction_id}
+
+###
+# Optimized transfer (minimal locking)
+POST http://127.0.0.1:8000/transfer/optimized HTTP/1.1
 Content-Type: application/json
 
 {
